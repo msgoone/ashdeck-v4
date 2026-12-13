@@ -1,0 +1,82 @@
+// PYREDECK card pool: 48 cards, 3 archetypes (pyre / ward / thin).
+// kind: atk | blk | skl | pow. ash = bonus damage per N burned cards.
+export const POOL = [
+  // --- common attacks (12) ---
+  ['Char Cut',1,'atk',6,0,'pyre','Deal 6. +1 per 4 ash.','sword'],
+  ['Ember Jab',0,'atk',4,0,'thin','Deal 4. Draw 1 if deck ≤20.','dagger'],
+  ['Cinder Arc',1,'atk',8,0,'pyre','Deal 8.','arc'],
+  ['Soot Lash',1,'atk',5,0,'ward','Deal 5. Gain 4 block.','lash'],
+  ['Kindle Strike',1,'atk',7,0,'pyre','Deal 7. +2 if ash ≥10.','flame'],
+  ['Paper Edge',0,'atk',3,0,'thin','Deal 3 twice.','paper'],
+  ['Ash Dart',1,'atk',6,0,'pyre','Deal 6. Apply 1 vulnerable.','dart'],
+  ['Coal Toss',1,'atk',9,0,'pyre','Deal 9. Burn 1 of your cards.','coal'],
+  ['Razor Page',1,'atk',7,0,'thin','Deal 7. Discard 1, draw 1.','page'],
+  ['Furnace Kick',2,'atk',13,0,'pyre','Deal 13.','boot'],
+  ['Thorn Riposte',1,'atk',5,0,'ward','Deal 5. +1 per 3 block.','thorn'],
+  ['Spark Flick',0,'atk',3,0,'thin','Deal 3. Gain 1 energy next turn.','spark'],
+  // --- common block / skill (12) ---
+  ['Ash Guard',1,'blk',0,8,'ward','Block 8.','shield'],
+  ['Soot Shield',1,'blk',0,6,'ward','Block 6. Thorns 2.','shield'],
+  ['Paper Wall',0,'blk',0,4,'thin','Block 4.','wall'],
+  ['Ember Veil',1,'blk',0,7,'pyre','Block 7. +1 per 5 ash.','veil'],
+  ['Brace',1,'blk',0,10,'ward','Block 10.','brace'],
+  ['Quick Bind',0,'skl',0,0,'thin','Draw 2. Discard 1.','bind'],
+  ['Rekindle',1,'skl',0,0,'pyre','Restore 2 burned cards.','mend'],
+  ['Thin the Deck',0,'skl',0,0,'thin','Burn 1 card. Gain 1 energy.','thin'],
+  ['Ward Sigil',1,'skl',0,5,'ward','Block 5. Thorns 3.','sigil'],
+  ['Second Wind',1,'skl',0,0,'thin','Draw 3.','wind'],
+  ['Stoke',0,'skl',0,0,'pyre','+2 strength this turn.','stoke'],
+  ['Iron Bookmark',1,'blk',0,9,'ward','Block 9. Keep 2 block next turn.','mark'],
+  // --- uncommon (12) ---
+  ['Pyre Blade',2,'atk',15,0,'pyre','Deal 15. +1 per 2 ash.','blade'],
+  ['Glass Cannon',2,'atk',18,0,'thin','Deal 18. Burn 2 of your cards.','glass'],
+  ['Thorn Cathedral',2,'pow',0,0,'ward','Power: thorns +4.','cathedral'],
+  ['Ash Engine',2,'pow',0,0,'pyre','Power: +1 energy if ash ≥8.','engine'],
+  ['Mirror Ward',2,'blk',0,14,'ward','Block 14. Reflect intent half.','mirror'],
+  ['Fever Draw',1,'skl',0,0,'thin','Draw 4. Burn 1 card.','fever'],
+  ['Executioner',2,'atk',12,0,'pyre','Deal 12. Double if enemy <40%.','axe'],
+  ['Bulwark Tome',2,'blk',0,16,'ward','Block 16.','tome'],
+  ['Phoenix Margin',1,'skl',0,0,'pyre','Restore 4 burned cards.','phoenix'],
+  ['Sleight Storm',1,'atk',4,0,'thin','Deal 4 three times.','storm'],
+  ['Cinder Harvest',1,'skl',0,0,'pyre','Gain 1 energy per 6 ash.','harvest'],
+  ['Vow of Thorns',1,'pow',0,0,'ward','Power: block cards give thorns 2.','vow'],
+  // --- rare (12) ---
+  ['Inferno',3,'atk',24,0,'pyre','Deal 24. +1 per ash.','inferno'],
+  ['Last Page',3,'atk',30,0,'thin','Deal 30. Only if deck ≤15.','last'],
+  ['Living Pyre',3,'pow',0,0,'pyre','Power: ash counts double.','pyre'],
+  ['Aegis of Ash',3,'blk',0,26,'ward','Block 26. Thorns 6.','aegis'],
+  ['Burn the Library',2,'skl',0,0,'pyre','Burn 5 cards. +5 strength.','library'],
+  ['Perfect Binding',2,'skl',0,0,'thin','Restore all burned. Exhaust.','binding'],
+  ['Judgement',3,'atk',20,0,'ward','Deal 20 + your block.','judge'],
+  ['Wildfire Waltz',2,'atk',10,0,'thin','Deal 10. Draw 3.','waltz'],
+  ['Heart of Coals',2,'pow',0,0,'pyre','Power: +3 strength, burn 1/turn.','heart'],
+  ['Stone Psalm',2,'pow',0,0,'ward','Power: gain 6 block each turn.','psalm'],
+  ['Zero Margin',1,'skl',0,0,'thin','Energy = hand size. Exhaust.','zero'],
+  ['Crown of Cinders',3,'atk',16,0,'pyre','Deal 16. Restore 3 burned.','crown'],
+].map((a,i)=>({id:i,name:a[0],cost:a[1],kind:a[2],dmg:a[3],blk:a[4],arch:a[5],text:a[6],icon:a[7],
+  rarity:i<24?'COMMON':i<36?'UNCOMMON':'RARE'}));
+
+export const RELICS = [
+  ['Cinder Compass','Every 10th card: +1 energy','🧭'],
+  ['Thorn Rosary','Thorns +2','🌹'],
+  ['Ashen Hourglass','Draw +1 on turn 1','⌛'],
+  ['Gilded Margin','+25% gold','🪙'],
+  ['Phoenix Quill','Restore 1 card per floor','🪶'],
+  ['Iron Spine','Start combat with 8 block','🦴'],
+  ['Ember Lens','Attacks +1 if ash ≥10','🔍'],
+  ['Paper Crown','Thin deck: +2 strength','👑'],
+  ['Ward Bell','Block cards +2 block','🔔'],
+  ['Coal Heart','Boss floors: +1 energy','🖤'],
+  ['Soot Boots','First card each turn costs 0','🥾'],
+  ['Ledger Seal','Draft shows 4 cards','🔏'],
+];
+
+export const ENEMIES = [
+  ['Soot Imp','imp',34,7],['Paper Wraith','wraith',42,8],['Coal Hound','hound',48,9],
+  ['Cinder Acolyte','acolyte',55,10],['Furnace Knight','knight',88,14],
+  ['Ash Revenant','revenant',72,12],['Thorn Bishop','bishop',80,13],
+  ['Glass Duelist','duelist',76,15],['Pyre Matriarch','matriarch',120,17],
+  ['Ledger Golem','golem',105,16],['Ember Seraph','seraph',98,18],
+  ['The Final Index','index',170,22],
+];
+export const FLOOR_KIND = ['fight','fight','elite','boss','shop','fight','elite','boss','forge','fight','elite','boss'];
